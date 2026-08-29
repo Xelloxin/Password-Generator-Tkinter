@@ -1,0 +1,107 @@
+import tkinter as tk
+import random
+from tkinter import messagebox
+import pyperclip
+
+
+window = tk.Tk()
+window.title("Password Generator")
+background = tk.PhotoImage(file="logo.png")
+window.config(padx=30,pady=20,bg="cyan")
+
+# ---------------------------- PASSWORD GENERATOR ------------------------------- #
+
+def password_generator():
+    password_entry.delete(0,tk.END)
+    # Password Generator Project
+    letters = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u',
+               'v', 'w', 'x', 'y', 'z', 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P',
+               'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z']
+    numbers = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9']
+    symbols = ['!', '#', '$', '%', '&', '(', ')', '*', '+']
+
+    password_list = [random.choice(letters) for _ in range(random.randint(8, 10))]
+    password_list += [random.choice(symbols) for _ in range(random.randint(2, 4))]
+    password_list += [random.choice(numbers) for _ in range(random.randint(2, 4))]
+
+    random.shuffle(password_list)
+    recommended_password = "".join(password_list)
+
+    password_entry.insert(0,f"{recommended_password}")
+    pyperclip.copy(recommended_password)
+
+
+# ---------------------------- SAVE PASSWORD ------------------------------- #
+
+def save_password():
+
+    website = website_entry.get()
+    email = email_username_entry.get()
+    user_password = password_entry.get()
+
+    if len(website) == 0 or len(email) == 0 or len(user_password) == 0:
+        messagebox.showinfo(title="Error", message="Do not leave the field empty")
+
+    else:
+        is_ok = messagebox.askokcancel(title=website, message=f"These are the details entered: \n"
+                                                              f"Website: {website}\n"
+                                                              f"Email: {email}\n"
+                                                              f"Password: {user_password}\n"
+                                                              f"Is it ok to save?")
+
+        if is_ok:
+            with open(file="./passwords.txt", mode="a") as pw_file:
+                pw_file.write(f"{website} | {email} | {user_password}\n")
+                website_entry.delete(0, tk.END)
+                password_entry.delete(0, tk.END)
+
+
+
+# ---------------------------- UI SETUP ------------------------------- #
+
+
+# Canvas Image
+canvas = tk.Canvas(width=240, height=210,bg="cyan",highlightthickness=0)
+logo_img = tk.PhotoImage(file="new_logo.png")
+canvas.create_image(150, 100, image= logo_img)
+canvas.grid(column=0,row=0,columnspan=3)
+
+
+# labels
+website_label = tk.Label(text="Website:",bg="cyan")
+website_label.grid(column=0,row=1)
+
+email_username = tk.Label(text="Email/Username:",bg="cyan")
+email_username.grid(column=0,row=2)
+
+password = tk.Label(text="Password:",bg="cyan")
+password.grid(column=0,row=3)
+
+
+# Entries
+website_entry = tk.Entry(width=44)
+website_entry.focus()
+website_entry.grid(column=1,row=1,columnspan=2)
+
+email_username_entry = tk.Entry(width=44)
+email_username_entry.insert(0, "abcdfg@gmail.com")
+email_username_entry.grid(column=1,row=2,columnspan=2)
+
+password_entry = tk.Entry(width=26)
+password_entry.grid(column=1,row=3)
+
+# Buttons
+generate_password_button = tk.Button(text="Generate Password", width=14,command=password_generator)
+generate_password_button.grid(column=2,row=3)
+
+add_button = tk.Button(text="Add", width=37, command=save_password)
+add_button.grid(column=1,row=4,columnspan=2)
+
+
+
+
+
+window.mainloop()
+
+
+
