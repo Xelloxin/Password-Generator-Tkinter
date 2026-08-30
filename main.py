@@ -6,7 +6,7 @@ import pyperclip
 
 window = tk.Tk()
 window.title("Password Generator")
-background = tk.PhotoImage(file="logo.png")
+background = tk.PhotoImage(file="new_logo.png")
 window.config(padx=30,pady=20,bg="cyan")
 
 # ---------------------------- PASSWORD GENERATOR ------------------------------- #
