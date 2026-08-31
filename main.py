@@ -28,7 +28,13 @@ def password_generator():
     recommended_password = "".join(password_list)
 
     password_entry.insert(0,f"{recommended_password}")
-    pyperclip.copy(recommended_password)
+
+
+def copy_password():
+    password_to_copy = password_entry.get()
+    if password_to_copy:
+        pyperclip.copy(password_to_copy)
+        messagebox.showinfo(title="Success", message=f"{password_to_copy} copied to Clipboard!")
 
 
 # ---------------------------- SAVE PASSWORD ------------------------------- #
@@ -94,8 +100,11 @@ password_entry.grid(column=1,row=3)
 generate_password_button = tk.Button(text="Generate Password", width=14,command=password_generator)
 generate_password_button.grid(column=2,row=3)
 
-add_button = tk.Button(text="Add", width=37, command=save_password)
-add_button.grid(column=1,row=4,columnspan=2)
+add_button = tk.Button(text="Add", width=22, command=save_password)
+add_button.grid(column=1,row=4)
+
+copy_button = tk.Button(text="Copy", width = 14, command=copy_password)
+copy_button.grid(column=2, row=4,columnspan=2)
 
 
 
