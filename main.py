@@ -1,3 +1,4 @@
+import json
 import tkinter as tk
 import random
 from tkinter import messagebox
@@ -115,6 +116,9 @@ def search_password():
                 to_copy = web_data["password"]
                 pyperclip.copy(to_copy)
                 messagebox.showinfo(title="Success", message=f"{to_copy} copied to Clipboard!")
+        else:
+            messagebox.showinfo("Not Found", f"The password for {web} is not saved!")
+
 
 
 # ---------------------------- UI SETUP ------------------------------- #
