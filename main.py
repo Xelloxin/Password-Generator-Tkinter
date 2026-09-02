@@ -137,7 +137,7 @@ password.grid(column=0,row=3)
 # Entries
 website_entry = tk.Entry(width=26)
 website_entry.focus()
-website_entry.grid(column=1,row=1,columnspan=2)
+website_entry.grid(column=1,row=1)
 
 email_username_entry = tk.Entry(width=44)
 email_username_entry.insert(0, "abcdfg@gmail.com")
