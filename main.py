@@ -41,7 +41,7 @@ def copy_password():
 
 def save_password():
 
-    website = website_entry.get()
+    website = website_entry.get().title()
     email = email_username_entry.get()
     user_password = password_entry.get()
 
