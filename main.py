@@ -150,8 +150,9 @@ password_entry.grid(column=1,row=3)
 generate_password_button = tk.Button(text="Generate Password", width=14,highlightthickness=0,command=password_generator)
 generate_password_button.grid(column=2,row=3)
 
-add_button = tk.Button(text="Add", width=22, command=save_password)
-add_button.grid(column=1,row=4)
+# No columnspan if want to put the copy_button, and the width should be 22
+add_button = tk.Button(text="Add", width=37, command=save_password)
+add_button.grid(column=1,row=4,columnspan=2)
 
 copy_button = tk.Button(text="Copy", width = 14, command=copy_password)
 copy_button.grid(column=2, row=4,columnspan=2)
