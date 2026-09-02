@@ -59,7 +59,7 @@ def save_password():
                                                               f"Website: {website}\n"
                                                               f"Email: {email}\n"
                                                               f"Password: {user_password}\n"
-                                                              f"Is it ok to save?")
+                                                              f"\nIs it ok to save?")
 
         if is_ok:
             with open(file="./passwords.txt", mode="a") as pw_file:
