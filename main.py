@@ -147,7 +147,7 @@ password_entry = tk.Entry(width=26)
 password_entry.grid(column=1,row=3)
 
 # Buttons
-generate_password_button = tk.Button(text="Generate Password", width=14,command=password_generator)
+generate_password_button = tk.Button(text="Generate Password", width=14,highlightthickness=0,command=password_generator)
 generate_password_button.grid(column=2,row=3)
 
 add_button = tk.Button(text="Add", width=22, command=save_password)
