@@ -44,6 +44,12 @@ def save_password():
     website = website_entry.get().title()
     email = email_username_entry.get()
     user_password = password_entry.get()
+    new_data = {
+        website: {
+            "email" : email,
+            "password": user_password,
+        }
+    }
 
     if len(website) == 0 or len(email) == 0 or len(user_password) == 0:
         messagebox.showinfo(title="Error", message="Do not leave the field empty")
