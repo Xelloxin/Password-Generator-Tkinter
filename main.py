@@ -154,8 +154,11 @@ generate_password_button.grid(column=2,row=3)
 add_button = tk.Button(text="Add", width=37, command=save_password)
 add_button.grid(column=1,row=4,columnspan=2)
 
-copy_button = tk.Button(text="Copy", width = 14, command=copy_password)
-copy_button.grid(column=2, row=4,columnspan=2)
+search_button = tk.Button(text="Search", width = 14,highlightthickness=0, command= search_password)
+search_button.grid(column= 2, row=1)
+
+# copy_button = tk.Button(text="Copy", width = 14, command=copy_password)
+# copy_button.grid(column=2, row=4,columnspan=2)
 
 
 
