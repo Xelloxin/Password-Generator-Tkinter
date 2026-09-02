@@ -96,17 +96,21 @@ def save_password():
 
 def search_password():
     web = website_entry.get().title()
-    with open("data.json") as password_data:
-        datas = json.load(password_data)
-        try:
+    try:
+        with open("data.json") as password_data:
+            datas = json.load(password_data)
+
+    except FileNotFoundError:
+        messagebox.showinfo("Error!", f"No Data File Found!.")
+    else:
+        if len(web) == 0:
+            messagebox.showinfo("Empty Field!", "No Input Given!")
+        elif web in datas:
             web_data = datas[web]
-        except KeyError:
-            messagebox.showinfo("Error!",f"There is not saved details of {web} website!")
-        else:
-            is_copy = messagebox.askyesno(f"{web}","The details of the website is:\n"
-                                              f"email: {web_data["email"]}\n"
-                                              f"password: {web_data["password"]}\n"
-                                                     f"\nDo you want to copy?")
+            is_copy = messagebox.askyesno(f"{web}", "The details of the website is:\n"
+                                                    f"email: {web_data["email"]}\n"
+                                                    f"password: {web_data["password"]}\n"
+                                                    f"\nDo you want to copy?")
             if is_copy:
                 to_copy = web_data["password"]
                 pyperclip.copy(to_copy)
