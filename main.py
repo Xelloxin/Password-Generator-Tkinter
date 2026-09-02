@@ -135,7 +135,7 @@ password.grid(column=0,row=3)
 
 
 # Entries
-website_entry = tk.Entry(width=44)
+website_entry = tk.Entry(width=26)
 website_entry.focus()
 website_entry.grid(column=1,row=1,columnspan=2)
 
