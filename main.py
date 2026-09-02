@@ -62,8 +62,34 @@ def save_password():
                                                               f"\nIs it ok to save?")
 
         if is_ok:
-            with open(file="./passwords.txt", mode="a") as pw_file:
-                pw_file.write(f"{website} | {email} | {user_password}\n")
+            # with open(file="./passwords.txt", mode="a") as pw_file:
+            #     pw_file.write(f"{website} | {email} | {user_password}\n")
+            #     website_entry.delete(0, tk.END)
+            #     password_entry.delete(0, tk.END)
+            try:
+                with open("data.json", "r") as data_file:
+                    # Reading old Data
+                    data = json.load(data_file)
+
+            except FileNotFoundError:
+                with open("data.json", "w") as data_file:
+                    # Saving the updated data
+                    json.dump(new_data, data_file, indent=4)
+
+            else:
+                # Updating old data with new data
+                data.update(new_data)
+
+                with open("data.json", "w") as data_file:
+                    # Saving the updated data
+                    json.dump(data, data_file, indent=4)
+
+            finally:
+                copy_pass = messagebox.askyesno(title="Saved", message="Do you want to Copy the password?")
+                if copy_pass:
+                    copy_password()
+                else:
+                    messagebox.showinfo(title="Saved", message="Saved successfully")
                 website_entry.delete(0, tk.END)
                 password_entry.delete(0, tk.END)
 
